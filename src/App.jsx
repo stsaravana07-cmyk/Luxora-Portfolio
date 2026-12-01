@@ -14,7 +14,6 @@ import {
 import {
   LIVE_STORE_URL,
   SHOPIFY_STORE_DOMAIN,
-  METRICS,
   ARCHITECTURE_NODES,
   SHOWCASE_TABS,
   TECH_STACK,
@@ -149,23 +148,12 @@ export default function App() {
               </div>
             </div>
           </div>
-
-          {/* Metrics Strip */}
-          <div className="container pf-metrics-strip">
-            {METRICS.map((m) => (
-              <div key={m.label} className="pf-metric-item">
-                <span className="pf-metric-value">{m.value}</span>
-                <span className="pf-metric-label">{m.label}</span>
-              </div>
-            ))}
-          </div>
         </section>
 
         {/* Interactive Architecture Flow */}
         <section id="architecture" className="pf-section reveal">
           <div className="container">
             <div className="pf-section-head">
-              <span className="eyebrow">01 / System Architecture</span>
               <h2 className="section-title">
                 How <em>Vercel</em> &amp; <em>Shopify</em> Work Together
               </h2>
@@ -228,7 +216,6 @@ export default function App() {
         <section id="showcase" className="pf-section pf-section-alt reveal">
           <div className="container">
             <div className="pf-section-head">
-              <span className="eyebrow">02 / Interactive Showcase</span>
               <h2 className="section-title">
                 Inside the <em>LUXORA</em> Experience
               </h2>
@@ -287,7 +274,6 @@ export default function App() {
         <section id="stack" className="pf-section reveal">
           <div className="container">
             <div className="pf-section-head">
-              <span className="eyebrow">03 / Engineering Stack</span>
               <h2 className="section-title">
                 Tools &amp; <em>Why</em> Each Was Chosen
               </h2>
@@ -351,7 +337,6 @@ export default function App() {
         <section id="roadmap" className="pf-section reveal">
           <div className="container">
             <div className="pf-section-head">
-              <span className="eyebrow">04 / Scalability</span>
               <h2 className="section-title">
                 Future <em>Enhancements</em> Roadmap
               </h2>
