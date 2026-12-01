@@ -10,6 +10,8 @@ import {
   Copy,
   Sparkles,
   ExternalLink,
+  Menu,
+  X,
 } from 'lucide-react';
 import {
   LIVE_STORE_URL,
@@ -25,6 +27,7 @@ export default function App() {
   const [activeNodeId, setActiveNodeId] = useState('proxy');
   const [activeTabId, setActiveTabId] = useState('home');
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Scroll-reveal observer
   useEffect(() => {
@@ -78,15 +81,53 @@ export default function App() {
             <a href="#roadmap">Roadmap</a>
           </nav>
 
-          <a
-            href={LIVE_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-gold pf-header-cta"
-          >
-            Live Store <ArrowUpRight size={14} />
-          </a>
+          <div className="pf-header-actions">
+            <a
+              href={LIVE_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-gold pf-header-cta"
+            >
+              Live Store <ArrowUpRight size={14} />
+            </a>
+
+            <button
+              type="button"
+              className="pf-menu-btn"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
+
+        {mobileMenuOpen && (
+          <nav className="pf-mobile-nav" aria-label="Mobile navigation">
+            <a href="#architecture" onClick={() => setMobileMenuOpen(false)}>
+              Architecture
+            </a>
+            <a href="#showcase" onClick={() => setMobileMenuOpen(false)}>
+              Storefront UI
+            </a>
+            <a href="#stack" onClick={() => setMobileMenuOpen(false)}>
+              Tech Stack
+            </a>
+            <a href="#roadmap" onClick={() => setMobileMenuOpen(false)}>
+              Roadmap
+            </a>
+            <a
+              href={LIVE_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pf-mobile-store-link"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Launch Live Store <ArrowUpRight size={14} />
+            </a>
+          </nav>
+        )}
       </header>
 
       <main id="top">
