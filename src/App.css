@@ -1,3 +1,8 @@
+.portfolio-app {
+  overflow-x: clip;
+  width: 100%;
+}
+
 /* Header */
 .pf-header {
   position: sticky;
@@ -105,8 +110,8 @@
 .pf-hero-title {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2.65rem, 5.2vw, 4.4rem);
-  line-height: 1.05;
+  font-size: clamp(2.05rem, 5.2vw, 4.4rem);
+  line-height: 1.06;
   margin-bottom: 1.25rem;
 }
 
@@ -347,12 +352,22 @@
   flex-shrink: 0;
 }
 
+.pf-hero-copy,
+.pf-hero-preview,
+.arch-detail-copy,
+.arch-code-box,
+.showcase-info,
+.dual-mode-card {
+  min-width: 0;
+}
+
 .arch-code-box {
   background: #070709;
   border: 1px solid var(--border-subtle);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  max-width: 100%;
 }
 
 .arch-code-head {
@@ -667,10 +682,36 @@
     display: none;
   }
 
+  .pf-brand-name {
+    font-size: 1.25rem;
+    letter-spacing: 0.2em;
+  }
+
+  .pf-brand-tag {
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+  }
+
+  .pf-header-cta {
+    padding: 0.55rem 0.95rem;
+    font-size: 0.65rem;
+  }
+
   .pf-metrics-strip,
   .arch-pipeline,
   .stack-grid,
   .roadmap-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pf-hero-actions .btn,
+  .pf-cta-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .pf-brand-tag {
+    display: none;
   }
 }
